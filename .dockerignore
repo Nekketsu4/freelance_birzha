@@ -1,0 +1,10 @@
+*
+!migrations/
+!alembic.ini
+!source/
+!main.py
+!pyproject.toml
+!poetry.lock
+!README.md
+!requirements.txt
+**/__pycache__/

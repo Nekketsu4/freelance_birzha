@@ -1,0 +1,44 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: no-commit-to-branch  # хук (запрета) проверки на коммит в ветку main
+        args: [-b, main]         # можно добавить ещё ветки в аргументы
+      - id: check-yaml           # хук проверки yaml-файлов
+        exclude: ^docs/mkdocs\.yml$
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+
+
+# хук блека, проверяет файлы и сразу правит их под настройки текущей версии.
+  - repo: https://github.com/psf/black
+    rev: 25.1.0
+    hooks:
+      - id: black
+        verbose: true
+        name: Black
+        args: [--line-length=119]
+        language_version: python3.12
+        exclude: 'mkskom_trm/patch/.*\.py$'
+
+# хук флейка, проверяет и указывает на файлы, которые требуют исправления.
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.1.2
+    hooks:
+      - id: flake8
+        verbose: true
+        name: Flake8
+        language_version: python3.12
+        args: [--config=.flake8]
+
+## хук для запуска тестов перед коммитом, локально(можно использовтаь зеркало, если есть)
+#  - repo: local
+#    hooks:
+#      - id: pytest
+#        name: pytest
+#        description: 'Run pytest before commit'
+#        verbose: true
+#        entry: pytest
+#        language: python
+##        always_run: false/true  # выбрать для запуска: true - всегда запускаются тесты
+#        pass_filenames: false

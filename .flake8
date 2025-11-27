@@ -1,0 +1,5 @@
+[flake8]
+max-line-length = 119
+select = C,E,F,W,B,B9
+ignore = E203, E501, W503, W293, W291, E126
+exclude = mkskom_trm/patch/*.py
